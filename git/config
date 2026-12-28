@@ -1,13 +1,7 @@
 [user]
 	name = Renan Gonçalves
 	email = renan.saddam@gmail.com
-	signingkey = 5B11E317B3A10369
-[color]
-	ui = true
-	status = auto
-	diff = auto
-	branch = auto
-	interactive = auto
+	signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKCNrMi4krXdSQsQPyL3wwIVNIZZw8uZ3o8+sBeEusyi
 [alias]
 	st = status
 	ci = commit
@@ -18,11 +12,10 @@
 	hookspath = ~/.dotfiles/git/hooks
 [commit]
 	gpgsign = true
-[filter "lfs"]
-	clean = git-lfs clean -- %f
-	smudge = git-lfs smudge -- %f
-	process = git-lfs filter-process
-	required = true
+[gpg]
+	format = ssh
+[gpg "ssh"]
+	program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign
 [init]
 	defaultBranch = main
 [credential]

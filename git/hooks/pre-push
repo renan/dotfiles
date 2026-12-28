@@ -1,17 +1,13 @@
 #!/bin/bash
 
-protected_branch='master'
-current_branch=$(git symbolic-ref HEAD | sed -e 's,.*/\(.*\),\1,')
+current_branch=$(git symbolic-ref --short HEAD 2>/dev/null)
 
-if [ $protected_branch = $current_branch ]
-then
-    read -p "You're about to push master, is that what you intended? [y|n] " -n 1 -r < /dev/tty
-    echo
-    if echo $REPLY | grep -E '^[Yy]$' > /dev/null
-    then
-        exit 0
-    fi
-    exit 1
-else
-    exit 0
-fi
+case "$current_branch" in
+    master|main)
+        read -p "You're about to push $current_branch, is that what you intended? [y|n] " -n 1 -r < /dev/tty
+        echo
+        [[ $REPLY =~ ^[Yy]$ ]] || exit 1
+        ;;
+esac
+
+exit 0

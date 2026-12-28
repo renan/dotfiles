@@ -1,27 +1,47 @@
 #!/usr/bin/env bash
+#
+# Safe to run more than once.
 
-# Install needed/desired packages
-brew install git tig gpg2 gnupg pinentry-mac
-brew install ansible terraform curl gsed htop ncdu tree watch kubernetes-cli helm jq nvm
+set -euo pipefail
 
-brew tap johanhaleby/kubetail
-brew install kubetail
+DOTFILES="$HOME/.dotfiles"
 
-brew install --cask git-credential-manager
-brew install --cask 1password/tap/1password-cli
-
-# Clone if not found
-if ! [ -d "$HOME/.dotfiles" ]; then
-	echo 'Cloning repository'
-	git clone https://github.com/renan/dotfiles.git $HOME/.dotfiles
+if ! command -v brew >/dev/null && [ -x /opt/homebrew/bin/brew ]; then
+	eval "$(/opt/homebrew/bin/brew shellenv)"
 fi
 
-# Iterate through install.sh files
-for file in `find $HOME/.dotfiles -name install.sh`; do
-	# Not self file
-	if [ "$file" != "$HOME/.dotfiles/install.sh" ]; then
-		# Execute the install
-		$file
-		echo
+if ! command -v brew >/dev/null; then
+	echo 'Homebrew is required, install it first: https://brew.sh' >&2
+	exit 1
+fi
+
+if ! [ -d "$DOTFILES" ]; then
+	echo 'Cloning repository'
+	git clone https://github.com/renan/dotfiles.git "$DOTFILES"
+fi
+
+echo 'Installing packages'
+brew bundle --file "$DOTFILES/Brewfile"
+
+# Symlink $1 to $2, keeping one backup of any real file that was there.
+link () {
+	local source="$1" target="$2"
+	if [ -e "$target" ] && ! [ -L "$target" ] && ! [ -e "$target.bak" ]; then
+		echo "- Backing up $target to $target.bak"
+		mv "$target" "$target.bak"
 	fi
-done
+	echo "- Linking $target"
+	ln -sfn "$source" "$target"
+}
+
+echo 'Installing config files'
+link "$DOTFILES/git/config" "$HOME/.gitconfig"
+link "$DOTFILES/vim/profile" "$HOME/.vimrc"
+link "$DOTFILES/zsh/profile" "$HOME/.zshrc"
+
+if ! [ -d "$HOME/.oh-my-zsh" ]; then
+	echo 'Cloning oh-my-zsh'
+	git clone https://github.com/ohmyzsh/ohmyzsh "$HOME/.oh-my-zsh"
+fi
+
+echo 'Done, open a new terminal.'
