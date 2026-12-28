@@ -16,8 +16,6 @@
 	editor = vim
 	excludesfile = ~/.dotfiles/git/ignore
 	hookspath = ~/.dotfiles/git/hooks
-[credential]
-	helper = /usr/local/share/gcm-core/git-credential-manager
 [commit]
 	gpgsign = true
 [filter "lfs"]
@@ -25,5 +23,10 @@
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
 	required = true
+[init]
+	defaultBranch = main
+[credential]
+	helper = 
+	helper = /usr/local/share/gcm-core/git-credential-manager
 [credential "https://dev.azure.com"]
 	useHttpPath = true
