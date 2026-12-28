@@ -2,6 +2,7 @@ tap "johanhaleby/kubetail"
 
 # Git
 brew "git"
+brew "gh"
 brew "tig"
 
 # Shell and general tools
