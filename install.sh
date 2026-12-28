@@ -21,6 +21,8 @@ if ! [ -d "$DOTFILES" ]; then
 fi
 
 echo 'Installing packages'
+# Homebrew refuses formulae from third-party taps until they are trusted.
+brew trust --formula johanhaleby/kubetail/kubetail
 brew bundle --file "$DOTFILES/Brewfile"
 
 # Symlink $1 to $2, keeping one backup of any real file that was there.
