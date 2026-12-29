@@ -37,6 +37,8 @@ export NVM_DIR="$HOME/.nvm"
 # Google Cloud (its completion file is not autoloadable, so source it)
 [ -f "$HOMEBREW_PREFIX/share/google-cloud-sdk/completion.zsh.inc" ] && source "$HOMEBREW_PREFIX/share/google-cloud-sdk/completion.zsh.inc"
 export CLOUDSDK_PYTHON_SITEPACKAGES=1
+# gcloud components such as gke-gcloud-auth-plugin are not linked into Homebrew's bin
+export PATH="$PATH:$HOMEBREW_PREFIX/share/google-cloud-sdk/bin"
 
 # C++
 export VCPKG_ROOT="$HOME/Code/microsoft/vcpkg"

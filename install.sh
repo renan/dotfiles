@@ -26,6 +26,9 @@ brew trust --formula azure/kubelogin/kubelogin
 brew trust --formula johanhaleby/kubetail/kubetail
 brew bundle --file "$DOTFILES/Brewfile"
 
+# kubectl needs this gcloud component to reach GKE clusters.
+gcloud components install gke-gcloud-auth-plugin --quiet
+
 # Symlink $1 to $2, keeping one backup of any real file that was there.
 link () {
 	local source="$1" target="$2"
