@@ -1,3 +1,4 @@
+tap "azure/kubelogin"
 tap "johanhaleby/kubetail"
 
 # Git
@@ -23,11 +24,14 @@ brew "uv"
 
 # Infrastructure
 brew "ansible"
+brew "awscli"
 brew "tfenv" # provides terraform, run `tfenv install` once
 brew "kubernetes-cli"
 brew "helm"
+brew "azure/kubelogin/kubelogin" # Entra ID login for AKS, not the core `kubelogin`
 brew "johanhaleby/kubetail/kubetail"
 
 cask "1password-cli"
+cask "azure-cli"
 cask "gcloud-cli"
 cask "git-credential-manager"

@@ -22,6 +22,7 @@ fi
 
 echo 'Installing packages'
 # Homebrew refuses formulae from third-party taps until they are trusted.
+brew trust --formula azure/kubelogin/kubelogin
 brew trust --formula johanhaleby/kubetail/kubetail
 brew bundle --file "$DOTFILES/Brewfile"
 
